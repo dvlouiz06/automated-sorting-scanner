@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+venv/
+.env
+tier2_server/dataset/
+tier2_server/flagged/
+tier2_server/registry/*.onnx
+tier1_edge/models/*.onnx
