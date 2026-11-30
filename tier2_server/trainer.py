@@ -21,17 +21,24 @@ def train_and_export(epochs=5):
     start_time = time.time()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    transform = transforms.Compose([
+    train_transform = transforms.Compose([
+    transforms.RandomResizedCrop(224, scale=(0.75, 1.0)),
+    transforms.RandomHorizontalFlip(),
+    transforms.RandomRotation(15),
+    transforms.ColorJitter(brightness=0.3, contrast=0.3, saturation=0.2),
+    transforms.ToTensor(),
+    transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
+])
+    val_transform = transforms.Compose([
         transforms.Resize((224, 224)),
         transforms.ToTensor(),
-        transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
-    ])
+        transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
+])
 
-    train_ds = datasets.ImageFolder(os.path.join(DATASET_DIR, "train"), transform=transform)
-    val_ds = datasets.ImageFolder(os.path.join(DATASET_DIR, "val"), transform=transform)
+    train_ds = datasets.ImageFolder(os.path.join(DATASET_DIR, "train"), transform=train_transform)
+    val_ds = datasets.ImageFolder(os.path.join(DATASET_DIR, "val"), transform=val_transform)
     train_loader = DataLoader(train_ds, batch_size=16, shuffle=True)
     val_loader = DataLoader(val_ds, batch_size=16, shuffle=False)
-
     num_classes = len(train_ds.classes)
 
     # Load pre-trained MobileNetV2 and freeze feature extractor
@@ -79,7 +86,7 @@ def train_and_export(epochs=5):
     torch.onnx.export(
         model, dummy_input, model_path,
         input_names=["input"], output_names=["output"],
-        opset_version=12
+        dynamo=False
     )
 
     # Update central registry
