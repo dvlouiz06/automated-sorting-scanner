@@ -4,7 +4,7 @@ import shutil
 import time
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.responses import FileResponse
-from tier2_server.trainer import train_and_export, REGISTRY_DIR, REGISTRY_META
+from tier1_edge.models.tier2_server.trainer import train_and_export, REGISTRY_DIR, REGISTRY_META
 
 app = FastAPI(title="Tier 2 - Automated Sorting Server")
 

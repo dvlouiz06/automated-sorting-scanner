@@ -1,0 +1,15 @@
+[
+  {
+    "version": 1,
+    "filename": "model_v1.onnx",
+    "classes": [
+      "bottle",
+      "calculator",
+      "watch"
+    ],
+    "val_accuracy": 1.0,
+    "train_samples": 60,
+    "train_time_sec": 9.0,
+    "timestamp": "2026-11-29 18:10:22"
+  }
+]
